@@ -2,14 +2,12 @@
 description: This rule applies when validating git commit messages to ensure they follow the project's commit standards. It should be used when reviewing commit messages, creating new commits, or when the user asks for commit message validation. The rule enforces the conventional commit format with proper types, scopes, subjects, bodies, and footers as defined in the project's git commit standards.
 globs:
 alwaysApply: false
-taskId: TASK-001
 ---
 
 # Git Commit Validation
 
 ## Workflow:
 
-- The agent MUST prompt the user for a task ID if one is not provided at the start of a commit add request, and must not proceed until a task ID is supplied.
 - git add .
 - git commit -m "{{message}}" with message follow rule bellow.
 
