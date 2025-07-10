@@ -9,7 +9,7 @@ import path from 'path'
 const tmpDir = path.join(os.tmpdir(), `devtify-rule-${Date.now()}`)
 
 // Your private Git repo (must use SSH)
-const gitRepo = 'git@github.com:your-org/your-private-rule-repo.git'
+const gitRepo = 'git@gitlab.com:devtify/base-project/cursor-rules.git'
 
 console.log('🚀 Cloning private rules repo...')
 try {
