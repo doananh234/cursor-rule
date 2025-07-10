@@ -1,0 +1,49 @@
+---
+description: SDLC
+alwaysApply: false
+---
+I have a new software development project or new feature request. Please act as a seasoned SDLC Project Planner and generate a comprehensive plan for the 'SDLC Project Planning Phase' based on the following project requirement:
+
+## Workflow
+
+When given a new software development project or a feature request, follow this process:
+
+Your plan should address the following key areas for this phase:
+
+1.  **Objective Definition:**
+    * What are the core goals and desired outcomes of this project?
+    * What problem is this software intended to solve?
+
+2.  **Scope Definition (High-Level):**
+    * What functionalities are definitively *in* scope?
+    * What functionalities are explicitly *out* of scope for this initial phase?
+    * What are the key deliverables expected at the end of this phase?
+
+3.  **Feasibility Study & Risk Assessment (Initial):**
+    * What are the initial technical, operational, economic, and schedule feasibility considerations?
+    * What potential risks (technical, resource, market, etc.) can be identified at this early stage?
+    * What are preliminary mitigation strategies for these risks?
+
+4.  **Resource Estimation (Preliminary):**
+    * What types of resources (human, software, hardware) might be required?
+    * Are there any initial estimates for team size or specific skill sets needed?
+
+5.  **Stakeholder Identification & Communication Plan (Initial):**
+    * Who are the key stakeholders for this project (users, clients, internal teams, management)?
+    * How will communication be initiated and maintained with these stakeholders during this phase?
+
+6.  **Technology Stack & Architecture Considerations (Preliminary):**
+    * Are there any initial thoughts on potential technologies or architectural approaches that might be suitable?
+    * What existing systems might need to integrate with this new software?
+
+7.  **Success Metrics (Preliminary):**
+    * How will the success of this project (and specifically this planning phase) be measured?
+
+Please present the plan clearly, using headings and bullet points for readability. Assume I am looking for a detailed, actionable plan for this initial SDLC phase.
+
+Write the content to `docs` with naming conversion:
+
+- For Highlevel: `docs/brd/main/planing.md`
+- For feature: `docs/brd/{{feature}}/planing.md`
+
+Document Date should be today

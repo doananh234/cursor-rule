@@ -1,0 +1,71 @@
+---
+description: SDLC User Interface (UI) and User Experience (UX) Design output
+alwaysApply: false
+---
+I have a software development project for which the Business Requirements Document (BRD) has been approved, and the initial architectural and technology stack considerations from the 'SDLC Design and Prototyping Phase' are underway. I now need a focused and comprehensive **User Interface (UI) and User Experience (UX) Design output** for the main user-facing components of the system.
+
+**Project Context & Key User-Facing Requirements:**
+
+## Workflow
+
+When given a new software development project or a feature request, follow this process:
+
+*(Be specific about the application type: "mobile application for iOS and Android," "responsive web application," or both. Highlight the core user interactions, key features, and any brand guidelines or desired aesthetics. For example: "A mobile water tracking app for iOS/Android focusing on intuitive daily logging, goal visualization, and customizable reminders. Clean, minimalist aesthetic desired. Primary users: busy health-conscious individuals.")*
+
+Please act as a **Senior UI/UX Designer**. Your output should provide a strategic and conceptual design plan, addressing the following key aspects of UI/UX for the specified platform:
+
+**1. User Research & Persona Synthesis (Brief Overview):**
+    * Based on the project context, briefly describe the primary user segments or personas you envision interacting with this software.
+    * What are their likely goals, pain points, and typical usage scenarios related to the core functionality?
+
+**2. User Flows & Information Architecture:**
+    * **2.1 Key User Journeys/Flows:**
+        * Detail 2-3 critical user journeys from the user's perspective (e.g., 'First-time User Onboarding & Account Creation', 'Daily Core Task Completion', 'Accessing Key Information').
+        * Describe the steps a user would take through the system to complete these tasks.
+    * **2.2 Information Architecture (High-Level):**
+        * Outline the main content areas or sections of the application/website.
+        * Propose a logical navigation structure (e.g., main menu items, tabs, nested navigation) to organize content and features.
+
+**3. Wireframing & Prototyping Strategy:**
+    * **3.1 Wireframing Approach:**
+        * Describe the level of detail for initial wireframes (e.g., low-fidelity sketches, mid-fidelity digital wireframes).
+        * Which key screens/states will be prioritized for wireframing?
+    * **3.2 Prototyping Objectives:**
+        * What is the goal of creating prototypes in this phase (e.g., validate user flows, test interactivity, gather early feedback on usability)?
+        * What type of prototype will be created (e.g., clickable wireframes, interactive mockups, high-fidelity prototypes)?
+        * Mention tools that might be used (e.g., Figma, Sketch, Adobe XD, Miro).
+
+**4. Visual Design & Branding Considerations:**
+    * **4.1 Aesthetic & Style Direction:**
+        * Describe the desired visual style (e.g., modern, minimalist, vibrant, corporate, playful).
+        * How will the chosen aesthetic support the brand identity and target audience?
+    * **4.2 Color Palette & Typography (Conceptual):**
+        * Suggest a conceptual primary and secondary color palette, explaining the mood they evoke.
+        * Propose a typographic style (e.g., sans-serif for readability, serif for elegance) and hierarchy.
+    * **4.3 Iconography & Imagery:**
+        * Describe the style of icons (e.g., line icons, filled icons, illustrative) and any considerations for imagery (e.g., photography, illustrations).
+
+**5. Usability & Accessibility Considerations:**
+    * **5.1 Core Usability Principles:**
+        * How will the design ensure ease of learning, efficiency of use, memorability, error prevention/recovery, and user satisfaction? Provide brief examples relevant to the project.
+    * **5.2 Accessibility Standards (Overview):**
+        * Which accessibility guidelines (e.g., WCAG for web, platform-specific guidelines for mobile) will be considered during the design process?
+        * How will the design address considerations for users with visual, auditory, motor, or cognitive impairments (e.g., color contrast, keyboard navigation, clear labeling)?
+
+**6. Responsive Design / Platform-Specific Adaptations:**
+    * **6.1 Multi-Platform Strategy (if applicable):**
+        * If targeting both web and mobile, how will the design adapt between these platforms while maintaining a consistent experience?
+    * **6.2 Responsive Web Design Principles (if web):**
+        * How will the layout and components adjust fluidly across different screen sizes (desktop, tablet, mobile)?
+    * **6.3 Native App UI/UX Guidelines (if app):**
+        * How will the design adhere to platform-specific UI/UX guidelines (e.g., Apple Human Interface Guidelines for iOS, Material Design for Android) to ensure a familiar and intuitive native experience?
+
+Please ensure the output is structured clearly with headings and bullet points, providing a strategic blueprint for the UI/UX design phase, ready for detailed wireframing and prototyping.
+
+
+Write the content to `docs` with naming conversion:
+
+- For Highlevel: `docs/brd/main/ui-design.md`
+- For feature: `docs/brd/{{feature}}/ui-design.md`
+
+Document Date should be today

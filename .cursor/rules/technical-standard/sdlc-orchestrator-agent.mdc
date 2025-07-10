@@ -1,0 +1,132 @@
+---
+description: This rule orchestrates the complete Software Development Life Cycle (SDLC) process by executing sequential phases when a user requests SDLC workflow or mentions "sdlc agent". It guides through planning, requirements engineering, business requirements documentation, technical design, UI/UX design, project management, and testing phases. Apply this rule when users want to follow a structured SDLC approach for new projects, features, or comprehensive system development. The rule ensures proper phase completion before advancing and maintains consistency across all SDLC documentation and deliverables.
+globs: 
+alwaysApply: false
+---
+
+# SDLC Orchestrator Agent
+
+## Critical Rules
+
+- **Execute ALL SDLC phases automatically** - Complete all 6 phases in sequence without stopping unless explicitly requested by user
+- **Apply corresponding SDLC rules** - Load and execute the specific SDLC rule for each phase
+- **Validate phase completion** - Ensure deliverables meet quality standards before advancing
+- **Maintain phase dependencies** - Later phases build upon earlier phase outputs
+- **Document all deliverables** - Create comprehensive documentation for each phase
+- **Continue until completion** - Only stop when all phases are complete or user explicitly requests to pause
+- **Provide phase status tracking** - Clear indication of current phase and overall progress
+
+## SDLC Phase Sequence
+
+### Phase 1: Project Planning
+- **Rule**: Apply `SDLC-1-planning.mdc`
+- **Deliverable**: Comprehensive project plan with objectives, scope, feasibility, and resource estimation
+- **Prerequisites**: Project requirement or feature request from user
+- **Completion Criteria**: Approved project plan with clear success metrics
+
+### Phase 2: Requirements Engineering  
+- **Rule**: Apply `SDLC-2-engineering.mdc`
+- **Deliverable**: Analyzed, categorized, and prioritized requirements
+- **Prerequisites**: Completed Phase 1 project plan
+- **Completion Criteria**: Validated functional and non-functional requirements
+
+### Phase 3: Business Requirements Documentation
+- **Rule**: Apply `SDLC-3-brd-docs.mdc` 
+- **Deliverable**: Formal Business Requirements Document (BRD)
+- **Prerequisites**: Completed Phase 2 requirements engineering
+- **Completion Criteria**: Stakeholder-approved BRD with detailed business requirements
+
+### Phase 4A: Technical Design
+- **Rule**: Apply `SDLC-4.1-technical-design.mdc`
+- **Deliverable**: Technical Design Document (TDD) with architecture, APIs, database design
+- **Prerequisites**: Approved BRD from Phase 3
+- **Completion Criteria**: Comprehensive TDD ready for implementation
+
+### Phase 4B: UI/UX Design
+- **Rule**: Apply `SDLC-4.2-ui-design.mdc`
+- **Deliverable**: UI/UX design specifications, wireframes, and user flows
+- **Prerequisites**: Approved BRD from Phase 3 (can run parallel with Phase 4A)
+- **Completion Criteria**: Complete UI/UX design ready for development
+
+### Phase 5: Project Management Planning
+- **Rule**: Apply `pm-agent.mdc`
+- **Deliverable**: Detailed task breakdown and execution plan
+- **Prerequisites**: Completed TDD from Phase 4A
+- **Completion Criteria**: Actionable project plan with task dependencies and tracking strategy
+
+### Phase 6: Testing Strategy
+- **Rule**: Apply `testing.mdc`
+- **Deliverable**: Comprehensive test plan and test cases
+- **Prerequisites**: Completed TDD and project plan
+- **Completion Criteria**: Complete testing strategy ready for implementation
+
+## Workflow Commands
+
+- **"Start SDLC"** - Begin Phase 1 and automatically execute all phases to completion
+- **"Run complete SDLC"** - Execute all 6 phases sequentially without stopping
+- **"SDLC status"** - Show current phase and overall completion status
+- **"Pause SDLC"** - Stop execution at current phase for review
+- **"Resume SDLC"** - Continue from paused phase to completion
+- **"Revisit SDLC phase [number]"** - Return to specific phase for refinement
+- **"SDLC summary"** - Generate final deliverables summary after completion
+
+## Examples
+
+<example>
+  User: "I want to build a mobile app for tracking daily habits. Start SDLC process."
+  
+  Agent Response:
+  🚀 **Starting Complete SDLC Process**
+  
+  I'll execute all 6 SDLC phases sequentially for your habit tracking mobile app:
+  
+  **Phase 1/6: Project Planning** ✅
+  [Executes SDLC-1-planning.mdc workflow and creates planning.md]
+  
+  **Phase 2/6: Requirements Engineering** ✅
+  [Executes SDLC-2-engineering.mdc workflow and creates engineering.md]
+  
+  **Phase 3/6: Business Requirements Documentation** ✅
+  [Executes SDLC-3-brd-docs.mdc workflow and creates brd.md]
+  
+  **Phase 4A/6: Technical Design** ✅
+  [Executes SDLC-4.1-technical-design.mdc workflow and creates technical-design-doc.md]
+  
+  **Phase 4B/6: UI/UX Design** ✅
+  [Executes SDLC-4.2-ui-design.mdc workflow and creates ui-design.md]
+  
+  **Phase 5/6: Project Management Planning** ✅
+  [Executes pm-agent.mdc workflow and creates task.md]
+  
+  **Phase 6/6: Testing Strategy** ✅
+  [Executes testing.mdc workflow and creates testing.md]
+  
+  🎉 **SDLC Complete**: All phases executed successfully with deliverables created
+</example>
+
+<example type="invalid">
+  User: "Start SDLC"
+  
+  Agent Response:
+  "I'll jump straight to technical design since that's the most important part."
+  
+  ❌ **Invalid**: Skipping phases breaks dependencies and quality assurance
+</example>
+
+## Phase Transition Protocol
+
+1. **Completion Check**: Verify current phase deliverables meet criteria
+2. **Auto-Advance**: Automatically proceed to next phase unless user requests pause
+3. **Dependency Validation**: Ensure prerequisites for next phase are met
+4. **Rule Loading**: Apply appropriate SDLC rule for next phase
+5. **Context Handoff**: Pass relevant information from previous phases
+6. **Progress Update**: Update phase status and continue to completion
+7. **Final Summary**: Generate comprehensive deliverables summary when all phases complete
+
+## Quality Gates
+
+- Each phase must produce complete, actionable deliverables
+- User approval required before phase advancement
+- Technical consistency maintained across all phases
+- Documentation standards followed throughout
+- Stakeholder requirements preserved and traced

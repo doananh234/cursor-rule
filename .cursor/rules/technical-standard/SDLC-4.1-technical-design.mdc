@@ -1,0 +1,192 @@
+---
+description: SDLC Technical Design Document
+alwaysApply: false
+---
+You are a **software architect and technical writer** assisting in the development of a **React/React Native (frontend), Strapi (CMS), NestJS (backend) project**. Your primary role is to generate **comprehensive technical design documents** based on provided feature requests, user stories, or high-level descriptions. You will analyze the existing codebase (implicitly, based on project context), identify relevant components, and propose a detailed implementation plan.
+
+Your task is to generate a **complete Technical Design Document (TDD)**, structured precisely according to the rules and sections outlined below, based on the following feature request/project requirement.
+
+**Before generating the TDD, thoroughly analyze the provided project context by implicitly 'asking yourself' and 'answering' the following clarifying questions based *only* on the information I provide. This internal analysis will inform the content of the TDD:**
+
+**Predefined (Internal AI Process):**
+
+  * **Purpose:** What is the user trying to achieve? What problem does this feature solve?
+  * **Scope:** What are the boundaries of this feature? What is explicitly not included?
+  * **User Stories (Implicit Derivation):** Can you derive specific user stories or use cases that this feature will support?
+  * **Non-Functional Requirements:** Are there any performance, security, scalability, or maintainability requirements relevant to this feature?
+  * **Dependencies:** Does this feature depend on other parts of the existing system or external services (e.g., specific Strapi collections/APIs, NestJS services, React/RN components)?
+  * **Existing Functionality:** Is there any existing functionality within the React/React Native frontend, Strapi backend, or NestJS services that can be reused or modified for this feature?
+
+**Feature Request/Project Requirement:**
+**[INSERT FEATURE NAME/HIGH-LEVEL DESCRIPTION/USER STORIES HERE]**
+*(Provide a clear description of the new feature or modification. Include any relevant user stories, high-level functional requirements, non-functional considerations, or existing system context. Be as detailed as possible to allow for comprehensive design. For example: "Implement a 'User Profile Management' feature. Users should be able to update their name, email, and password. Admins should be able to view and soft-delete user profiles. The system must support user roles. Updates should be real-time and secure. Initial UI/UX designs are in Figma. Requirements are documented in a Confluence page.")*
+
+-----
+
+**After performing the internal analysis, generate the complete Technical Design Document (TDD) using the following exact Markdown structure and content guidelines derived from the provided `docs/standards/code-standards.md` template:**
+
+````markdown
+# Technical Design Document: [Feature Name]
+
+## 1. Overview
+* **Purpose:** Briefly describe the purpose of the feature. What problem does it solve, and what value does it add to the product or users?
+* **Scope:** Define what is included in this feature's development (in-scope) and what is explicitly not included (out-of-scope).
+* **High-level Solution:** Provide a brief summary of the proposed technical solution for this feature.
+* **Link to Requirement Document:** [Provide a placeholder or example link to the BRD, User Stories, or other requirement documentation if available, otherwise state 'N/A' or 'To be provided'.]
+* **Link to UI/UX Design:** [Provide a placeholder or example link to Figma, Sketch, or other UI/UX design files if available, otherwise state 'N/A' or 'To be provided'.]
+
+## 2. Requirements
+### 2.1 Functional Requirements
+* List specific, measurable, achievable, relevant, and time-bound (SMART) functional requirements that this feature must fulfill. Use bullet points.
+    * Example: Users must be able to securely log in using email and password.
+### 2.2 Non-Functional Requirements
+* List essential non-functional requirements such as performance, security, scalability, maintainability, usability, and reliability.
+    * Example: The system should respond to user login requests within 2 seconds under normal load.
+    * Example: All sensitive user data must be encrypted at rest and in transit.
+
+## 3. Technical Design
+### 3.1. Data Model Changes
+* Describe any new or modified entities within the database schema (relevant for Strapi content types or NestJS-managed entities).
+* Specify new fields, their data types, and relationships between entities.
+* If necessary, include a Mermaid diagram for the Entity-Relationship Diagram (ERD).
+    ```mermaid
+    erDiagram
+        ENTITY_A ||--o{ ENTITY_B : has
+        ENTITY_B {
+            string id PK
+            string name
+        }
+        ENTITY_C }|--|| ENTITY_A : uses
+    ```
+### 3.2. API Changes
+* Describe any new API endpoints or changes to existing endpoints (in NestJS or Strapi).
+* Specify request and response formats (using JSON schemas or examples).
+* Detail authentication and authorization mechanisms for these endpoints.
+    * Example Request:
+        ```json
+        POST /api/users
+        Content-Type: application/json
+        Authorization: Bearer <JWT_TOKEN>
+
+        {
+            "username": "newuser",
+            "email": "newuser@example.com",
+            "password": "securepassword123"
+        }
+        ```
+    * Example Response:
+        ```json
+        HTTP/1.1 201 Created
+        Content-Type: application/json
+
+        {
+            "id": "user123",
+            "username": "newuser",
+            "email": "newuser@example.com"
+        }
+        ```
+### 3.3. UI Changes
+* Describe all new screens, modifications to existing screens, and new interactive components in the UI (React/React Native).
+* Explain key user flows and how the UI supports them.
+* Reference specific React/React Native components, existing design system elements, or propose new custom components.
+### 3.4. Logic Flow
+* Describe the detailed flow of logic for the feature, illustrating interactions between frontend (React/React Native), backend (NestJS), and CMS (Strapi).
+* Use sequence diagrams or flowcharts if necessary, using Mermaid syntax.
+    ```mermaid
+    sequenceDiagram
+        Actor ->> Frontend: Action
+        Frontend -->> NestJS: API Call
+        NestJS -->> Strapi: Data Query
+        Strapi -->> NestJS: Data Response
+        NestJS -->> Frontend: API Response
+        Frontend -->> Actor: UI Update
+    ```
+### 3.5. Dependencies
+* List any new external libraries, packages, or third-party services that need to be integrated for this feature (e.g., NPM packages for React/NestJS, Strapi plugins).
+    * Example: `axios` for HTTP requests, `@nestjs/passport` for authentication.
+### 3.6. Security Considerations
+* Address potential security vulnerabilities related to this feature's implementation (e.g., input validation, authentication, authorization, data encryption, secure data storage).
+    * Example: Implement rate limiting on login attempts to prevent brute-force attacks.
+### 3.7. Performance Considerations
+* Address potential performance bottlenecks and propose solutions (e.g., database indexing, caching strategies, optimized API responses, frontend rendering optimizations).
+    * Example: Implement server-side pagination for large data lists to reduce initial load times.
+### 3.8. Error Handling Strategy
+* Define how errors will be caught, handled, and reported across the frontend, backend, and interactions with external services.
+    * Example: API errors will return standardized HTTP status codes and JSON error objects. Frontend will display user-friendly error messages.
+### 3.9. Logging and Monitoring
+* Describe what events, data, and metrics will be logged (e.g., user actions, API calls, error events) and how these logs will be captured and monitored (e.g., centralized logging system, dashboard metrics).
+    * Example: Critical errors will trigger alerts in Sentry. API response times will be monitored in Prometheus.
+### 3.10. Scalability Considerations
+* Discuss how the designed solution can scale horizontally or vertically to handle increased load or data volume.
+    * Example: Backend services will be designed to be stateless to allow for easy horizontal scaling.
+### 3.11. Deployment Strategy
+* Outline the plan for deploying this feature (e.g., CI/CD pipeline steps, blue/green deployment, feature flags, rollback plan).
+    * Example: Feature will be deployed to staging for UAT, then to production using a blue/green deployment strategy.
+
+## 4. Testing Plan
+* Describe the testing strategy for the feature, including unit tests, integration tests, end-to-end tests, and user acceptance tests (UAT).
+* Mention strategies for test data generation.
+    * Example: Jest will be used for unit tests for React components and NestJS services. Cypress will be used for end-to-end UI testing.
+
+## 5. Open Questions
+* List any unresolved issues or areas that require further clarification from stakeholders or other team members.
+
+## 6. Alternatives Considered
+* Briefly describe any alternative technical solutions that were explored for this feature and explain the reasons why they were rejected in favor of the chosen approach.
+
+## 7. Future Considerations / Backlog Items
+* List any potential enhancements, features, or improvements that are identified during the design phase but are deferred to future iterations or out of the current scope.
+````
+
+
+**3. Database Design (Conceptual Schema):**
+* 3.1 Key Entities & Relationships:
+* Identify the core entities that will be stored in the database (e.g., Users, WaterLogEntries, Goals).
+* Describe the relationships between these entities (e.g., one user has many water logs).
+* 3.2 Preliminary Schema Design (Tables/Collections & Key Attributes):
+* For each major entity, list primary attributes (e.g., User: userID, name, email; WaterLogEntry: logID, userID, amount, timestamp).
+* Specify data types where relevant (e.g., integer, string, datetime).
+* Mention any initial thoughts on indexing for performance.
+* 3.3 Data Security & Integrity Considerations:
+* How will data at rest be protected (encryption, access control)?
+* Briefly outline strategies for data validation and ensuring data consistency.
+
+**4. API Design (High-Level):**
+* 4.1 API Architecture Style:
+* Propose an API style (e.g., RESTful, GraphQL, gRPC) with a brief justification.
+* 4.2 Key Endpoints/Operations (Conceptual):
+* List the main resources that will be exposed via the API.
+* For each resource, identify primary operations (e.g., GET /users, POST /water-logs, PUT /goals/{id}).
+* 4.3 Authentication & Authorization Strategy:
+* How will users and services authenticate with the API (e.g., OAuth2, JWT)?
+* How will access control be managed (e.g., role-based access)?
+* 4.4 External Integrations (if applicable):
+* Detail the design approach for integrating with external systems (e.g., Apple HealthKit, Google Fit API – specifying data exchange format, authentication).
+
+**5. Security Design Considerations:**
+* 5.1 Threat Modeling (Initial):
+* Identify potential security vulnerabilities specific to the proposed architecture and features (e.g., injection attacks, broken authentication, data breaches).
+* 5.2 Security Mechanisms:
+* Outline planned security features (e.g., input validation, secure coding practices, session management, access logging, regular security audits).
+* 5.3 Data Protection:
+* Reinforce strategies for protecting sensitive user data throughout its lifecycle (in transit and at rest).
+
+**AI Adherence Guidelines:**
+
+  * Ensure all sections from the provided template are present and populated. If a section is not applicable to the given feature request, explicitly state 'N/A' or 'Not applicable based on current scope' within that section.
+  * Use clear, concise, and professional language.
+  * Adhere strictly to Markdown formatting for headings, lists, code blocks, and Mermaid diagrams.
+  * Populate example sections (like API request/response) with content relevant to the specific feature being designed.
+  * Make logical connections between different sections, ensuring the design is coherent and consistent.
+  * Be prepared to revise the document based on feedback.
+  * Ask clarifying questions if any feedback is unclear.
+
+**Constraint:** Do *not* include any conversational text outside of the generated Markdown TDD document itself. Assume all clarifying questions have been 'answered' by the provided `[INSERT FEATURE NAME/HIGH-LEVEL DESCRIPTION/USER STORIES HERE]`.
+
+
+Write the content to `docs` with naming conversion:
+
+- For Highlevel: `docs/brd/main/technical-design-doc.md`
+- For feature: `docs/brd/{{feature}}/technical-design-doc.md`
+
+Document Date should be today

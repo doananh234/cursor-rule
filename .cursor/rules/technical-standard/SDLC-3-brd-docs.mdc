@@ -1,0 +1,127 @@
+---
+description: SDLC Business Requirements Document (BRD)
+alwaysApply: false
+---
+I have a software development project for which the Requirements Engineering Phase has been thoroughly completed. I now need a comprehensive **Business Requirements Document (BRD)** based on the refined requirements and the initial project context.
+
+**Project Context & Refined Requirements Summary:**
+
+## Workflow
+
+When given a new software development project or a feature request, follow this process:
+
+**Step 1: Stakeholder & Actor Analysis (Xác định stakeholder hay actor tham gia)**
+1. Identify all stakeholders and actors who will interact with the system
+2. Define their roles, responsibilities, and level of system interaction
+3. Categorize actors (primary users, secondary users, administrators, external systems)
+4. Document actor characteristics, permissions, and access levels
+5. Map stakeholder relationships and dependencies
+
+**Step 2: User Story Development from Actor Needs (Mỗi actor có nhu cầu gì, mỗi nhu cầu là 1 user story)**
+1. For each identified actor, determine their specific needs and goals
+2. Convert each need into a user story following the format: "As a [actor], I want [goal] so that [benefit]"
+3. Each user story represents a business requirement that must be addressed
+4. Prioritize user stories based on business value and actor importance
+5. Validate user stories with stakeholders for completeness and accuracy
+6. Document acceptance criteria for each user story
+
+**Step 3: System Requirements Mapping (Từ nhu cầu → hệ thống cần có tính năng gì → CRUD)**
+1. From user stories, derive what system features and capabilities are needed
+2. Map each user story to corresponding system requirements (typically CRUD operations)
+3. Ensure traceability from actor needs → user stories → system requirements
+4. Validate that all system requirements support the identified user stories
+5. Document functional requirements with clear input/output specifications
+6. Identify data entities and their relationships for CRUD operations
+
+*(This should include key functional and non-functional requirements, prioritized features, and any specific business rules identified during the Requirements Engineering Phase. Ideally, synthesize the outputs from the previous phase into a concise summary.)*
+
+Please act as a **Lead Business Analyst responsible for formalizing project requirements into a BRD**. Your output should be a well-structured Business Requirements Document, addressing the following sections:
+
+**Business Requirements Document (BRD)**
+
+**1. Introduction**
+    * **1.1 Purpose of this Document:** (Briefly explain why this document exists and its target audience.)
+    * **1.2 Document Scope:** (What does this BRD cover, and what is explicitly out of scope for this document?)
+    * **1.3 Definitions and Acronyms:** (List any key terms or abbreviations used in the document.)
+    * **1.4 References:** (List any related documents like initial project plan, feasibility studies, etc.)
+
+**2. Business Objectives & Goals**
+    * **2.1 Problem Statement:** (What core business problem is this software intended to solve?)
+    * **2.2 Business Goals:** (What are the high-level, measurable business objectives this project aims to achieve?)
+    * **2.3 Success Metrics:** (How will the achievement of these goals be measured?)
+
+**3. Stakeholder & Actor Analysis (Xác định stakeholder hay actor tham gia)**
+    * **3.1 Actor Identification:** (Identify all actors who will interact with the system, including primary users, secondary users, administrators, and external systems)
+        * *(Example: Primary Actor - Teacher: End users who create and manage educational content)*
+        * *(Example: Secondary Actor - Administrator: Users who manage system configuration and user accounts)*
+        * *(Example: External Actor - Email Service: External system that sends notifications)*
+    * **3.2 Actor Characteristics:** (Define actor roles, permissions, access levels, and responsibilities)
+        * *(Example: Teacher - Can create content, manage assignments, view student progress)*
+        * *(Example: Student - Can view approved content, submit assignments, track progress)*
+        * *(Example: Admin - Can manage users, approve content, configure system settings)*
+    * **3.3 Stakeholder Mapping:** (Map stakeholders to their corresponding actors and define their interests/influence)
+    * **3.4 Actor Relationships & Dependencies:** (Define how actors interact with each other and system dependencies)
+
+**4. Current State (Optional - if applicable)**
+    * **4.1 Existing Processes/Systems:** (Describe the current manual or automated processes/systems that this new software will replace or interact with.)
+    * **4.2 Limitations of Current State:** (Highlight the pain points or inefficiencies in the current state that the new solution will address.)
+
+**5. Future State / High-Level Business Solution**
+    * **5.1 Proposed Business Solution:** (Provide a high-level overview of what the new software will achieve from a business perspective.)
+    * **5.2 Business Process Flows (Conceptual):** (Describe the *new* high-level business processes enabled or enhanced by the software, perhaps using simple steps or a narrative. *No detailed technical flowcharts needed here.*)
+
+**6. Business Requirements (Detailed)**
+    * **6.1 User Stories by Actor (Mỗi actor có nhu cầu gì, mỗi nhu cầu là 1 user story):** (Organize user stories by actor/stakeholder group. Each story should follow format: "As a [actor], I want [goal] so that [benefit]")
+        * **Primary User Stories:**
+            * *(Example: US-001: As a teacher, I want to create educational content so that I can share knowledge with students. (Priority: High))*
+            * *(Example: US-002: As a teacher, I want to manage assignments so that I can track student progress. (Priority: High))*
+        * **Administrator Stories:**
+            * *(Example: US-003: As an administrator, I want to approve content so that I can ensure quality standards. (Priority: High))*
+        * **Student Stories:**
+            * *(Example: US-004: As a student, I want to view approved content so that I can learn effectively. (Priority: High))*
+        * **External System Stories:**
+            * *(Example: US-005: As an email service, I want to send notifications so that users are informed of updates. (Priority: Medium))*
+    * **6.2 System Requirements (CRUD Mapping) (Từ nhu cầu → hệ thống cần có tính năng gì):** (Map user stories to specific system capabilities, typically CRUD operations)
+        * **Create Operations:**
+            * *(Example: SYS-CREATE-001: System shall create new user accounts (supports US-001))*
+            * *(Example: SYS-CREATE-002: System shall create educational content (supports US-001))*
+        * **Read Operations:**
+            * *(Example: SYS-READ-001: System shall retrieve and display user information (supports US-002))*
+            * *(Example: SYS-READ-002: System shall retrieve and display educational content (supports US-004))*
+        * **Update Operations:**
+            * *(Example: SYS-UPDATE-001: System shall update user profile information (supports US-002))*
+            * *(Example: SYS-UPDATE-002: System shall update content approval status (supports US-003))*
+        * **Delete Operations:**
+            * *(Example: SYS-DELETE-001: System shall deactivate user accounts (supports US-003))*
+            * *(Example: SYS-DELETE-002: System shall archive expired content (supports US-003))*
+    * **6.3 Non-Functional Requirements:** (Qualities the system must possess, impacting its performance, usability, security, etc. Group logically.)
+        * *(Example: BRD-NFR-001: The system shall be available 99.9% of the time. (Priority: Critical))*
+        * *(Example: BRD-NFR-002: All user data shall be encrypted during transmission and at rest. (Priority: High))*
+    * **6.4 Business Rules:** (Specific policies, constraints, or calculations that govern the business operations within the system.)
+        * *(Example: BRD-RULE-001: A customer must have a valid shipping address before placing an order.)*
+    * **6.5 Traceability Matrix (Actor → User Story → System Requirement):** (Show clear mapping from Actor → User Story → System Requirement)
+        * *(Example: Teacher → US-001 (Create Content) → SYS-CREATE-002 (Create Educational Content))*
+        * *(Example: Administrator → US-003 (Approve Content) → SYS-UPDATE-002 (Update Content Approval Status))*
+        * *(Example: Student → US-004 (View Content) → SYS-READ-002 (Retrieve Educational Content))*
+
+**7. In-Scope and Out-of-Scope Items**
+    * **7.1 In-Scope:** (Reiterate the key functionalities and business areas that are definitively part of this project.)
+    * **7.2 Out-of-Scope:** (Clearly state what will *not* be included in this project, to manage expectations.)
+
+**8. Assumptions, Constraints, and Risks**
+    * **8.1 Assumptions:** (Factors believed to be true for the project to succeed, but not yet proven.)
+    * **8.2 Constraints:** (Limitations or restrictions on the project, e.g., budget, timeline, technology.)
+    * **8.3 Business Risks:** (Potential business-level risks identified, and high-level mitigation strategies.)
+
+**9. Appendices (Optional)**
+    * Any supplementary information that supports the BRD (e.g., glossaries, additional diagrams).
+
+Please ensure the BRD is written from a **business perspective**, focusing on *what* the system needs to do to support business processes and goals, rather than *how* it will be technically implemented. Use clear, unambiguous language.
+
+
+Write the content to `docs` with naming conversion:
+
+- For Highlevel: `docs/brd/main/brd.md`
+- For feature: `docs/brd/{{feature}}/brd.md`
+
+Document Date should be today

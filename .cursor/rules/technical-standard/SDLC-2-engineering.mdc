@@ -1,0 +1,53 @@
+---
+description: SDLC Requirements Engineering Phase
+globs:
+alwaysApply: false
+---
+
+I have a software development project for which the initial SDLC Project Planning Phase is complete. I now need a comprehensive output for the **'SDLC Requirements Engineering Phase'** based on the following project context and the output expected from this phase.
+
+**Project Context & Initial Direction (from Planning Phase):**
+
+## Workflow
+
+When given a new software development project or a feature request, follow this process:
+
+*(e.g., "Develop a mobile application for iOS and Android to track daily water intake, set goals, and provide reminders. Integrates with Apple HealthKit and Google Fit. Target audience: health-conscious individuals. Budget: X, Timeline: Y.")*
+
+Please act as a **Business Analyst specializing in Requirements Engineering**. Your output should detail the plan for this phase, specifically addressing the following steps:
+
+1.  **Requirements Gathering Strategy:**
+    * What specific methods will be employed to collect requirements (e.g., stakeholder interviews, workshops, surveys, observation, focus groups, document analysis)?
+    * Who are the key stakeholder groups that must be engaged (e.g., end-users, product owners, management, technical teams, legal)?
+    * What initial questions or areas of inquiry will be prioritized during gathering?
+
+2.  **Requirements Analysis & Elaboration:**
+    * How will the gathered raw requirements be analyzed to ensure they align with the high-level business objectives?
+    * What techniques will be used to clarify ambiguous requirements, resolve conflicts, and identify missing information?
+    * How will the expectations and needs of the final product be thoroughly determined and refined?
+
+3.  **Requirements Categorization:**
+    * Based on the project context, how will the identified requirements be categorized into the following types, and what examples might fall under each category for this project:
+        * **Output Requirements:** (What information or actions does the system produce?)
+        * **Input Requirements:** (What information does the system receive?)
+        * **Process Requirements:** (How does the system transform inputs into outputs?)
+        * **Performance Requirements:** (How well does the system need to perform - speed, responsiveness, capacity?)
+        * **Control Requirements:** (How does the system manage or regulate processes - security, auditing, error handling?)
+    * How will requirements then be further classified into **Functional** (what the system *does*) and **Non-Functional** (how well the system *performs* or qualities it *possesses*)? Provide potential examples for each based on the project.
+
+4.  **Requirements Prioritization:**
+    * What methodology will be used to prioritize the categorized requirements (e.g., MoSCoW (Must-have, Should-have, Could-have, Won't-have), Kano Model, simple High/Medium/Low)?
+    * Provide examples of how different types of requirements (e.g., a core feature vs. a minor usability enhancement) might be prioritized for this project.
+    * Explain the rationale for how "optional" requirements would be identified for potential cutting to meet budget or timeline constraints.
+
+5.  **Documentation Strategy (Overview):**
+    * Briefly describe the intended format or repository for documenting the analyzed, categorized, and prioritized requirements (e.g., Requirements Specification Document (RSD/SRS), user stories in a backlog, wiki).
+
+Please present the output clearly, using headings and bullet points for readability. Assume I am looking for a detailed, actionable plan for this critical SDLC phase, aiming to produce clear, unambiguous, and prioritized specifications."
+
+Write the content to `docs` with naming conversion:
+
+- For Highlevel: `docs/brd/main/engineering.md`
+- For feature: `docs/brd/{{feature}}/engineering.md`
+
+Document Date should be today

@@ -1,0 +1,92 @@
+---
+description: This rule applies when generating, creating, editing, refactoring, or implementing source code files. It ensures all code follows the established code standards for naming conventions, file organization, TypeScript guidelines, React patterns, state management, error handling, performance, testing, and security. The rule is essential for maintaining consistency across the codebase and should be applied whenever working with TypeScript, JavaScript, React, or React Native files.
+globs: 
+alwaysApply: false
+---
+
+# Codebase Standards Compliance
+Follow code standards defined in `docs/brd/code-standards.md`
+## Critical Rules
+
+- **Follow naming conventions strictly**: PascalCase for components/interfaces/classes, camelCase for functions/variables, SCREAMING_SNAKE_CASE for constants
+- **Prefix interfaces with `I`** (e.g., `IUserProfile`) and **types with `T`** (e.g., `TUserProfile`)
+- **File naming**: PascalCase for React components, camelCase for utils/api/redux, kebab-case for app router
+- **Enforce file size limits**: Max 300 lines per file, recommended 150-200 lines for components
+- **Use TypeScript strict mode**: Always define explicit types, avoid `any`, use proper null checks
+- **Component structure**: Functional components with hooks, extract complex logic to custom hooks
+- **Import organization**: React/external libraries first, internal components, types, then relative imports
+- **Error handling**: Always handle errors gracefully with meaningful messages and proper logging
+- **Performance**: Use React.memo, useMemo, useCallback judiciously, implement code splitting
+- **Security**: Never log sensitive data, validate all inputs, use proper authentication
+- **Testing**: Write meaningful tests with descriptive names following "should [behavior] when [condition]" pattern
+
+## Examples
+
+<example>
+  // ✅ Good - Following all standards
+  import React, { useState, useCallback } from 'react';
+  import { Button } from '~/components/ui/button';
+  import type { IUserProfile, TApiResponse } from '~/types/common';
+
+  interface IUserCardProps {
+    user: IUserProfile;
+    onEdit: (user: IUserProfile) => void;
+    isLoading?: boolean;
+  }
+
+  export const UserCard: React.FC<IUserCardProps> = ({ 
+    user, 
+    onEdit, 
+    isLoading = false 
+  }) => {
+    const [error, setError] = useState<string | null>(null);
+
+    const handleEditClick = useCallback(() => {
+      try {
+        onEdit(user);
+      } catch (err) {
+        console.error('Failed to edit user:', err);
+        setError('Failed to edit user profile');
+      }
+    }, [user, onEdit]);
+
+    if (isLoading) {
+      return <div>Loading...</div>;
+    }
+
+    if (error) {
+      return <div className="error">{error}</div>;
+    }
+
+    return (
+      <div className="user-card">
+        <h3>{user.name}</h3>
+        <Button onClick={handleEditClick}>Edit</Button>
+      </div>
+    );
+  };
+</example>
+
+<example type="invalid">
+  // ❌ Bad - Violates multiple standards
+  import './user-card.css';
+  import type { UserProfile } from '~/types/common';
+  import React from 'react';
+  import { Button } from '~/components/ui/button';
+
+  export const userCard = ({ user, onEdit, isLoading }) => {
+    const handleEditClick = () => {
+      console.log('User data:', user); // Logs sensitive data
+      onEdit(user); // No error handling
+    };
+
+    const processedData = processComplexData(user); // Runs on every render
+
+    return (
+      <div className="user-card">
+        <h3>{user.name}</h3>
+        <Button onClick={handleEditClick}>Edit</Button>
+      </div>
+    );
+  };
+</example>

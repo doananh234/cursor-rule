@@ -1,0 +1,19 @@
+{
+  "cursor.cpp.disabledLanguageFeatures": [],
+  "cursor.general.enableAutoCompletion": true,
+  "cursor.general.enableAutoImport": true,
+  "cursor.general.enableCodeActions": true,
+  "cursor.general.enableHoverInfo": true,
+  "cursor.general.enableInlineCompletion": true,
+  "cursor.general.enableSignatureHelp": true,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.suggest.autoImports": true,
+  "files.associations": {
+    "*.mdc": "markdown"
+  }
+}
