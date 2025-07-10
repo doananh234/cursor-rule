@@ -1,8 +1,9 @@
 # Git Commit Standards
 
 ## Format
+
 ```
-<type>(<scope>): <subject>
+<type>(<scope>): [#taskid] <subject>
 
 <body>
 
@@ -10,6 +11,7 @@
 ```
 
 ## Types
+
 - **feat**: New feature
 - **fix**: Bug fix
 - **docs**: Documentation
@@ -19,6 +21,7 @@
 - **chore**: Maintenance
 
 ## Examples
+
 ```
 feat(auth): add user login functionality
 

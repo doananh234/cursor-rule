@@ -1,0 +1,63 @@
+---
+description: This rule applies when validating git commit messages to ensure they follow the project's commit standards. It should be used when reviewing commit messages, creating new commits, or when the user asks for commit message validation. The rule enforces the conventional commit format with proper types, scopes, subjects, bodies, and footers as defined in the project's git commit standards.
+globs:
+alwaysApply: false
+---
+
+# Git Commit Validation
+
+## Workflow:
+
+- git add .
+- git commit -m "{{message}}" with message follow rule bellow.
+
+## Critical Rules
+
+- Validate commit messages follow the format: `<type>(<scope>): [#taskid] <subject>`
+- Ensure commit types are EXACTLY one of the types defined in docs/standards/git-commit.md: feat, fix, docs, style, refactor, test, chore
+- Reject any commit type not explicitly listed in the git-commit.md standards
+- Verify scope is provided in parentheses after type
+- Check that subject line is concise and descriptive (under 50 characters)
+- Validate body is separated from subject by blank line
+- Ensure footer follows proper format with "Closes #" for issue references
+- Reject commits that don't follow the conventional commit format
+- Suggest corrections for malformed commit messages
+- Provide examples of correct commit message format when validation fails
+- Ask user input #taskid.
+- From difference change make a git commit message.
+
+## Examples
+
+<example>
+  Valid commit message:
+  ```
+  feat(auth): add user login functionality
+  
+  Implement JWT-based authentication with refresh tokens
+  - Add login/logout endpoints
+  - Create auth middleware
+  - Update user model
+  
+  Closes #123
+  ```
+  
+  This follows all standards: proper type (feat), scope (auth), descriptive subject, body with details, and footer with issue reference.
+</example>
+
+<example type="invalid">
+  Invalid commit message:
+  ```
+  added login feature
+  ```
+  
+  This fails validation because it lacks the required type and scope format, missing body, and no proper structure.
+</example>
+
+<example type="invalid">
+  Invalid commit type:
+  ```
+  perf(auth): optimize login performance
+  ```
+  
+  This fails validation because "perf" is not one of the allowed types defined in docs/standards/git-commit.md. Only feat, fix, docs, style, refactor, test, chore are permitted.
+</example>
