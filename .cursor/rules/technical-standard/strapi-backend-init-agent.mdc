@@ -1,0 +1,92 @@
+---
+description: init backend code
+globs:
+alwaysApply: false
+---
+
+
+# Strapi Backend Initialization Rule
+
+## Critical Rules
+
+- Always use SQLite for development environment with `sqlite` database client
+- Configure Supabase PostgreSQL for production environment
+- Set up proper environment variables for database connections
+- Use `.env.development` and `.env.production` files for environment-specific configs
+- Configure database settings in `config/database.js` with environment-specific logic
+- Set up Supabase connection with proper SSL configuration for production
+- Include database migration and seeding scripts for both environments
+- Configure CORS settings for frontend integration
+- Set up proper admin panel configuration with secure credentials
+- Include health check endpoints for production monitoring
+- Configure proper logging for both development and production
+- Set up backup strategies for production database
+- Include proper error handling for database connection failures
+
+## Database Configuration Structure
+
+```javascript
+// config/database.js
+module.exports = ({ env }) => ({
+  connection: {
+    client: env('DATABASE_CLIENT', 'sqlite'),
+    connection: env('DATABASE_URL') || {
+      filename: env('DATABASE_FILENAME', '.tmp/data.db'),
+    },
+    useNullAsDefault: true,
+  },
+});
+```
+
+## Environment Variables Setup
+
+```bash
+# .env.development
+DATABASE_CLIENT=sqlite
+DATABASE_FILENAME=.tmp/data.db
+
+# .env.production
+DATABASE_CLIENT=postgres
+DATABASE_HOST=your-supabase-host
+DATABASE_PORT=5432
+DATABASE_NAME=your-database-name
+DATABASE_USERNAME=your-username
+DATABASE_PASSWORD=your-password
+DATABASE_SSL=true
+```
+
+## Examples
+
+<example>
+  // Valid: Proper environment-specific database configuration
+  module.exports = ({ env }) => ({
+    connection: {
+      client: env('DATABASE_CLIENT', 'sqlite'),
+      connection: env('DATABASE_CLIENT') === 'sqlite' 
+        ? { filename: env('DATABASE_FILENAME', '.tmp/data.db') }
+        : {
+            host: env('DATABASE_HOST'),
+            port: env('DATABASE_PORT', 5432),
+            database: env('DATABASE_NAME'),
+            username: env('DATABASE_USERNAME'),
+            password: env('DATABASE_PASSWORD'),
+            ssl: env('DATABASE_SSL', false),
+          },
+      useNullAsDefault: true,
+    },
+  });
+</example>
+
+<example type="invalid">
+  // Invalid: Hardcoded database configuration without environment separation
+  module.exports = {
+    connection: {
+      client: 'sqlite',
+      connection: { filename: '.tmp/data.db' },
+    },
+  };
+</example>
+description:
+globs:
+alwaysApply: false
+---

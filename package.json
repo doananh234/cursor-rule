@@ -1,6 +1,6 @@
 {
   "name": "devtify-rule",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "CLI to initialize cursor rules",
   "bin": {
     "devtify-rule": "index.js"

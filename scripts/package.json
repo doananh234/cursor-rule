@@ -1,0 +1,25 @@
+{
+  "name": "phone-call-agent-scripts",
+  "version": "1.0.0",
+  "description": "Scripts for phone-call-agent project",
+  "main": "clickup-docs-upload.js",
+  "scripts": {
+    "upload-docs": "node clickup-docs-upload.js",
+    "upload-docs:dry-run": "DRY_RUN=true node clickup-docs-upload.js",
+    "update-doc": "node clickup-doc-update.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "marked": "^16.0.0",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "clickup",
+    "sdlc",
+    "docs",
+    "upload"
+  ],
+  "author": "",
+  "license": "MIT"
+}

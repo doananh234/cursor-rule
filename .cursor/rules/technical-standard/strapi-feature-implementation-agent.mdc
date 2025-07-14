@@ -1,0 +1,189 @@
+---
+description: implement feature, implement backend
+alwaysApply: false
+---
+
+# Strapi Feature Implementation (v0 Style)
+
+## Critical Rules
+
+- Always define content types in `src/api/{content-type}/content-types/{content-type}.js` with a complete schema.
+- Implement controllers in `src/api/{content-type}/controllers/{content-type}.js` with full CRUD and error handling.
+- Place business logic in `src/api/{content-type}/services/{content-type}.js`.
+- Define all routes in `src/api/{content-type}/routes/{content-type}.js` using RESTful conventions.
+- Use Strapi's built-in authentication, authorization, and validation systems.
+- Use Strapi's entityService/query engine for all DB operations; never use raw SQL.
+- Implement policies in `src/api/{content-type}/policies/` for access control.
+- Use middleware for cross-cutting concerns.
+- Format all responses as consistent JSON objects.
+- Use environment variables for all configuration.
+- Implement all required relationships using Strapi's relation fields.
+- Use lifecycle hooks for pre/post processing as needed.
+- Document APIs using OpenAPI/Swagger if required.
+- Never use placeholders, mocks, or incomplete code. All code must be production-ready.
+- After implemented write testcase, unit test for feature.
+- After implementing all steps for frontend and backend for a task, update task status in docs breakdown task or tasklist.
+
+## Example (Valid)
+
+```js file="src/api/article/content-types/article.js"
+module.exports = {
+  kind: 'collectionType',
+  collectionName: 'articles',
+  info: {
+    singularName: 'article',
+    pluralName: 'articles',
+    displayName: 'Article',
+  },
+  options: {
+    draftAndPublish: true,
+  },
+  pluginOptions: {
+    i18n: {
+      localized: true,
+    },
+  },
+  attributes: {
+    title: { type: 'string', required: true, unique: true },
+    content: { type: 'richtext', required: true },
+    author: {
+      type: 'relation',
+      relation: 'manyToOne',
+      target: 'plugin::users-permissions.user',
+    },
+    category: {
+      type: 'relation',
+      relation: 'manyToOne',
+      target: 'api::category.category',
+    },
+  },
+};
+```
+
+```js file="src/api/article/controllers/article.js"
+'use strict';
+
+module.exports = {
+  async find(ctx) {
+    try {
+      const { query } = ctx;
+      const articles = await strapi.entityService.findMany(
+        'api::article.article',
+        {
+          ...query,
+          populate: ['author', 'category'],
+        },
+      );
+      ctx.send({ data: articles, meta: { count: articles.length } });
+    } catch {
+      ctx.throw(500, 'Failed to fetch articles');
+    }
+  },
+  async findOne(ctx) {
+    try {
+      const { id } = ctx.params;
+      const article = await strapi.entityService.findOne(
+        'api::article.article',
+        id,
+        {
+          populate: ['author', 'category'],
+        },
+      );
+      if (!article) ctx.throw(404, 'Article not found');
+      ctx.send({ data: article });
+    } catch {
+      ctx.throw(500, 'Failed to fetch article');
+    }
+  },
+  async create(ctx) {
+    try {
+      const { body } = ctx.request;
+      const article = await strapi.entityService.create(
+        'api::article.article',
+        {
+          data: body,
+          populate: ['author', 'category'],
+        },
+      );
+      ctx.send({ data: article });
+    } catch {
+      ctx.throw(400, 'Failed to create article');
+    }
+  },
+};
+```
+
+```js file="src/api/article/services/article.js"
+'use strict';
+
+module.exports = {
+  async validateArticleData(data) {
+    if (!data.title || data.title.length < 3)
+      throw new Error('Title must be at least 3 characters long');
+    if (!data.content || data.content.length < 10)
+      throw new Error('Content must be at least 10 characters long');
+    return true;
+  },
+  async processArticleContent(content) {
+    return content;
+  },
+};
+```
+
+```js file="src/api/article/routes/article.js"
+module.exports = {
+  routes: [
+    {
+      method: 'GET',
+      path: '/articles',
+      handler: 'article.find',
+      config: { policies: [], auth: { scope: ['api::article.article'] } },
+    },
+    {
+      method: 'GET',
+      path: '/articles/:id',
+      handler: 'article.findOne',
+      config: { policies: [], auth: { scope: ['api::article.article'] } },
+    },
+    {
+      method: 'POST',
+      path: '/articles',
+      handler: 'article.create',
+      config: {
+        policies: ['global::isAuthenticated'],
+        auth: { scope: ['api::article.article'] },
+      },
+    },
+  ],
+};
+```
+
+## Example (Invalid)
+
+```js file="src/api/article/controllers/article.js"
+async find(ctx) {
+  const articles = await strapi.db.query('SELECT * FROM articles');
+  return articles;
+}
+```
+
+```js file="src/api/article/controllers/article.js"
+async find(ctx) {
+  const articles = await strapi.entityService.findMany('api::article.article');
+  return articles;
+}
+```
+
+```js file="src/api/article/controllers/article.js"
+async findOne(ctx) {
+  const article = await strapi.entityService.findOne('api::article.article', id);
+  return article;
+}
+```
+
+```js file="src/api/article/controllers/article.js"
+async create(ctx) {
+  const article = await strapi.entityService.create('api::article.article', { data: ctx.request.body });
+  return article;
+}
+```

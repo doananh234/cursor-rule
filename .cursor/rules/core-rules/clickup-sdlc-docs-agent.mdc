@@ -1,0 +1,58 @@
+---
+description: This rule applies when integrating SDLC documentation with ClickUp API. It ensures proper authentication, API endpoint usage, error handling, and document formatting for uploading SDLC docs from the docs/brd directory to ClickUp spaces. Apply this rule when working with ClickUp API integration, document management, or SDLC documentation workflows.
+globs:
+alwaysApply: false
+---
+
+# ClickUp SDLC Docs Integration Agent
+
+## Critical Rules
+
+- Always read authentication token from `.env` file using `CLICKUP_API_TOKEN` environment variable
+- Use POST method with endpoint `https://api.clickup.com/api/v2/space/90164606976/folder`
+- Include proper headers: `Authorization: Bearer {token}`, `Content-Type: application/json`
+- Read documents from `docs/brd` directory structure
+- Convert markdown files to appropriate format for ClickUp API
+- Handle API rate limiting and error responses gracefully
+- Log all API interactions for debugging purposes
+- Validate environment variables before making API calls
+- Use proper error handling with try-catch blocks
+- Include request timeout configuration (30 seconds default)
+- Map document types to appropriate ClickUp folder structures
+- Preserve document hierarchy and metadata during upload
+
+## Examples
+
+<example>
+  // Valid implementation
+  const clickupToken = process.env.CLICKUP_API_TOKEN;
+  if (!clickupToken) {
+    throw new Error('CLICKUP_API_TOKEN not found in environment variables');
+  }
+  
+  const response = await fetch('https://api.clickup.com/api/v2/space/90164606976/folder', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${clickupToken}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      name: 'SDLC Documentation',
+      content: markdownContent
+    }),
+    timeout: 30000
+  });
+</example>
+
+<example type="invalid">
+  // Invalid - hardcoded token and missing error handling
+  const response = await fetch('https://api.clickup.com/api/v2/space/90164606976/folder', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer hardcoded-token-here',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  });
+  // No error handling or validation
+</example>

@@ -20,6 +20,12 @@ Follow code standards defined in `docs/brd/code-standards.md`
 - **Security**: Never log sensitive data, validate all inputs, use proper authentication
 - **Testing**: Write meaningful tests with descriptive names following "should [behavior] when [condition]" pattern
 
+## If this is front-end implementation 
+- **Rule**: Apply `ui-rules/nextjs-frontend-implementation-agent.mdc`
+
+## If this is back-end implementation 
+- **Rule**: Apply `strapi-feature-implementation-agent.mdc`
+
 ## Examples
 
 <example>
